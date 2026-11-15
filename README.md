@@ -153,6 +153,8 @@ Rules:
 
 ## Documentation Map
 
+- [Project board review and manual movement / Scrum journal](docs/PROJECT_BOARD_MOVEMENT_LOG.md)
+
 - [docs/CHANGELOG.md](docs/CHANGELOG.md) - version history and shipped deltas
 - [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) - local setup and coding workflow
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) - technical architecture and data flow
