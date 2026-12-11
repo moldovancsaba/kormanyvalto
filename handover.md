@@ -8,7 +8,7 @@ Canonical: Yes
 
 - Branch: `main`
 - Source of truth remote: `origin`
-- Current released version: `1.3.8`
+- Current released version: `1.3.9`
 - Verification gate:
   - `npm run lint`
   - `npm run build`

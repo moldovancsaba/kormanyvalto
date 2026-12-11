@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.9 - 2026-12-11
+
+### Security
+- MongoDB driver 7.1.0 → 7.10.0, past three published advisories on the old version. No application code changed.
+
 ## 1.3.8 - 2026-12-11
 
 ### Changed
