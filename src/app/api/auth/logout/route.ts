@@ -20,9 +20,14 @@ export async function GET(req: NextRequest) {
   }
 
   const returnTo = normalizeReturnTo(new URL(req.url).searchParams.get("returnTo"));
+  // SSO returns only to a registered address, so it is always the same one and the page travels in `state`.
   const response = isSsoConfigured() && process.env.SSO_ISSUER?.trim()
     ? NextResponse.redirect(
-        `${process.env.SSO_ISSUER}/api/oauth/logout?post_logout_redirect_uri=${encodeURIComponent(new URL(returnTo, req.url).toString())}`,
+        `${process.env.SSO_ISSUER}/api/oauth/logout?${new URLSearchParams({
+          client_id: process.env.SSO_CLIENT_ID!.trim(),
+          post_logout_redirect_uri: new URL("/api/auth/logged-out", req.url).toString(),
+          state: returnTo,
+        })}`,
         { headers: NO_CACHE_HEADERS }
       )
     : NextResponse.redirect(new URL(returnTo, req.url), { headers: NO_CACHE_HEADERS });

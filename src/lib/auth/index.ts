@@ -110,16 +110,11 @@ export function normalizeReturnTo(input: string | null | undefined) {
   }
 
   try {
-    if (input.startsWith("/")) {
-      return input;
-    }
-
+    // Every input is resolved first: "//host" and "/\\host" start with "/" but leave the site.
     const baseUrl = new URL(getAppBaseUrl());
     const candidate = new URL(input, baseUrl);
-    if (candidate.origin !== baseUrl.origin) {
-      return "/";
-    }
-    return `${candidate.pathname}${candidate.search}${candidate.hash}` || "/";
+    const path = `${candidate.pathname}${candidate.search}${candidate.hash}`;
+    return candidate.origin === baseUrl.origin && !path.startsWith("//") ? path : "/";
   } catch {
     return "/";
   }

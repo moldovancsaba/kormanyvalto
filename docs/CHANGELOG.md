@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.8 - 2026-12-11
+
+### Changed
+- Sign-out tells SSO which app is signing out (`client_id`) and always returns to `/api/auth/logged-out`; the page to go back to travels in `state`, so users still land where they were.
+
+### Fixed
+- The return-page check accepted addresses such as `//other-site`, so a crafted sign-in link could send a user to another website. Only pages of this site are accepted now.
+
 ## 1.3.7 - 2026-03-21
 
 ### Changed
